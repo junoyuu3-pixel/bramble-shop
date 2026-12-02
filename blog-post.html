@@ -1,29 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Journal — BRAMBLE &amp; INK</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Bramble &amp; Ink</title>
+<meta name="description" content="Notes from the studio.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Journal — Bramble &amp; Ink">
+<meta property="og:description" content="Notes from the studio.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="post">
-  <div data-site-header></div>
+<body data-page="blog">
+<div data-site-header></div>
+<main>
 
-  <main data-post>
-    <p class="breadcrumbs container"><a href="index.html">Home</a> / <a href="blogs.html">Journal</a></p>
+<article class="article" id="post"></article>
+<section class="container section-sm" style="border-top:1px solid var(--line)">
+  <div class="sec-head"><div><p class="kicker">Keep reading</p><h2>More from the journal.</h2></div><a class="text-link" href="blog.html">All entries →</a></div>
+  <div class="post-grid" id="postNext"></div>
+</section>
 
-    <article class="prose" style="padding-top:26px">
-      <img data-post-img src="" alt="" style="border-radius:16px;border:1px solid var(--line);margin-bottom:26px;width:100%;max-height:420px;object-fit:cover">
-      <p class="blog-date" data-post-date style="margin-bottom:10px"></p>
-      <h1 data-post-title style="margin-bottom:20px"></h1>
-      <div data-post-body></div>
-      <p style="margin-top:36px"><a class="text-link" href="blogs.html">← Back to journal</a></p>
-    </article>
-  </main>
-
-  <div data-site-footer></div>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/main.js"></script>
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>

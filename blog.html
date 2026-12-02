@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Bramble &amp; Ink</title>
+<meta name="description" content="Notes on hanging, framing, materials and care.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Journal — Bramble &amp; Ink">
+<meta property="og:description" content="Notes on hanging, framing, materials and care.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="blog">
+<div data-site-header></div>
+<main>
+
+<section class="pagehead">
+  <div class="container">
+    <span class="kicker">Journal</span>
+    <h1>Notes from the studio.</h1>
+    <p class="muted">Hanging, framing, materials and the occasional argument about a colour. Written by the people who print the work.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="post-grid" id="blogGrid"></div>
+</section>
+
+<section class="news">
+  <div class="container inner">
+    <div>
+      <p class="kicker">The list</p>
+      <h2>One letter a month.</h2>
+      <p class="muted">New prints, studio notes, early access. No noise.</p>
+    </div>
+    <form onsubmit="event.preventDefault(); window.BI_UI.toast('You are on the list — welcome.'); this.reset();">
+      <input class="input" type="email" placeholder="Email address" required aria-label="Email address">
+      <button class="btn btn-dark" type="submit">Join</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

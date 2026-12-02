@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all pieces — Bramble &amp; Ink</title>
+<meta name="description" content="269 pieces across seven collections: wall art, home living, mugs, wearable art, market finds and more.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Shop all pieces — Bramble &amp; Ink">
+<meta property="og:description" content="269 pieces across seven collections: wall art, home living, mugs, wearable art, market finds and more.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<div data-site-header></div>
+<main>
+
+<section class="shop-hero">
+  <div class="container">
+    <div class="crumb" style="margin-bottom:14px"><a href="index.html">Home</a> / Shop</div>
+    <h1 id="shopTitle">All pieces</h1>
+    <p class="muted" id="shopLead">269 pieces across seven collections — printed to order on canvas, ceramic, cotton and paper.</p>
+  </div>
+</section>
+
+<section class="container shop-layout">
+  <aside class="filters" id="shopFilters" aria-label="Filters"></aside>
+
+  <div>
+    <div class="toolbar">
+      <button class="btn btn-ghost btn-sm mobile-only" data-toggle-filters id="filterToggle">Filters</button>
+      <span class="res" id="shopCount">269 pieces</span>
+      <div class="spacer"></div>
+      <input class="input" id="shopSearch" type="search" placeholder="Search pieces…" style="max-width:220px" aria-label="Search products">
+      <select class="select" id="shopSort" style="max-width:190px" aria-label="Sort by">
+        <option value="featured">Featured</option>
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+    </div>
+    <div class="active-filters" id="shopActive"></div>
+    <div class="pgrid" id="shopGrid"></div>
+    <div class="loadmore" id="shopLoadMore"></div>
+  </div>
+</section>
+
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

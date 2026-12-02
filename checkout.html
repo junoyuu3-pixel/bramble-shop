@@ -1,75 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout — BRAMBLE &amp; INK</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Bramble &amp; Ink</title>
+<meta name="description" content="Demonstration checkout. No payment is taken.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Checkout — Bramble &amp; Ink">
+<meta property="og:description" content="Demonstration checkout. No payment is taken.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="checkout">
-  <div data-site-header></div>
+<div data-site-header></div>
+<main>
 
-  <main>
-    <p class="breadcrumbs container"><a href="index.html">Home</a> / <a href="collection.html">Shop</a> / Checkout</p>
+<section class="pagehead" style="padding-block:34px 30px">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+    <div>
+      <span class="kicker">Secure checkout</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-top:8px">Checkout</h1>
+    </div>
+    <p class="muted" style="font-size:12px">Demo environment · no payment is taken</p>
+  </div>
+</section>
 
-    <section class="container checkout-grid">
-      <div data-checkout-form>
-        <div class="checkout-card">
-          <h3>Contact</h3>
-          <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+<section class="container co-layout" id="checkout">
+  <div>
+    <div class="co-steps">
+      <div class="s on" data-s="1"><b>1</b><span>Contact</span></div>
+      <div class="ln"></div>
+      <div class="s" data-s="2"><b>2</b><span>Shipping</span></div>
+      <div class="ln"></div>
+      <div class="s" data-s="3"><b>3</b><span>Payment</span></div>
+    </div>
+
+    <div class="demo-note" style="margin-bottom:24px">
+      <span>⚠</span>
+      <div><b>This is a demonstration checkout.</b> The flow is complete and interactive, but no payment is taken and no order is created. On the live store this step runs against a real payment gateway.</div>
+    </div>
+
+    <div class="co-step on" data-step="1">
+      <div class="co-box">
+        <h3>Contact information</h3>
+        <div class="form-grid">
+          <div class="field full"><label for="co-email">Email</label><input class="input" id="co-email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="co-first">First name</label><input class="input" id="co-first" required autocomplete="given-name"></div>
+          <div class="field"><label for="co-last">Last name</label><input class="input" id="co-last" required autocomplete="family-name"></div>
+          <div class="field full"><label for="co-phone">Phone (for delivery updates)</label><input class="input" id="co-phone" type="tel" autocomplete="tel"></div>
         </div>
+        <label class="check" style="margin-top:16px"><input type="checkbox"> Email me studio notes and early access</label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-dark" data-next>Continue to shipping</button>
+        <a class="btn btn-ghost" href="shop.html">Continue shopping</a>
+      </div>
+    </div>
 
-        <div class="checkout-card" style="margin-top:16px">
-          <h3>Shipping address</h3>
-          <div class="field"><label>Full name</label><input placeholder="Jane Doe"></div>
-          <div class="field"><label>Address</label><input placeholder="123 Main Street, Apt 4"></div>
-          <div class="field-row">
-            <div class="field"><label>City</label><input placeholder="San Francisco"></div>
-            <div class="field"><label>ZIP / Postal code</label><input placeholder="94103"></div>
+    <div class="co-step" data-step="2">
+      <div class="co-box">
+        <h3>Shipping address</h3>
+        <div class="form-grid">
+          <div class="field full"><label for="co-addr1">Address</label><input class="input" id="co-addr1" required autocomplete="address-line1"></div>
+          <div class="field full"><label for="co-addr2">Apartment, suite (optional)</label><input class="input" id="co-addr2" autocomplete="address-line2"></div>
+          <div class="field"><label for="co-city">City</label><input class="input" id="co-city" required autocomplete="address-level2"></div>
+          <div class="field"><label for="co-state">State / Province</label><input class="input" id="co-state" required autocomplete="address-level1"></div>
+          <div class="field"><label for="co-zip">Postcode</label><input class="input" id="co-zip" required autocomplete="postal-code"></div>
+          <div class="field"><label for="co-country">Country</label>
+            <select class="select" id="co-country" required>
+              <option>United States</option><option>Canada</option><option>United Kingdom</option>
+              <option>Germany</option><option>France</option><option>Australia</option>
+              <option>Japan</option><option>Hong Kong SAR</option><option>Singapore</option><option>Other</option>
+            </select>
           </div>
-          <div class="field">
-            <label>Country</label>
-            <select><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option></select>
-          </div>
-        </div>
-
-        <div class="checkout-card" style="margin-top:16px">
-          <h3>Payment</h3>
-          <div class="pay-methods">
-            <div class="pm active">Card</div>
-            <div class="pm">PayPal</div>
-            <div class="pm">Apple Pay</div>
-          </div>
-          <div class="field"><label>Card number</label><input placeholder="4242 4242 4242 4242"></div>
-          <div class="field-row">
-            <div class="field"><label>Expiry</label><input placeholder="12 / 28"></div>
-            <div class="field"><label>CVC</label><input placeholder="123"></div>
-          </div>
-          <button class="btn-checkout" data-place-order style="margin-top:8px">Place order (demo)</button>
-          <div class="demo-note">Demo checkout — no payment will be processed and no order will be created. A live store would connect this flow to Shopify Payments / Stripe.</div>
         </div>
       </div>
+      <div class="co-box">
+        <h3>Delivery method</h3>
+        <label class="pay-opt on"><input type="radio" name="ship" checked><span>Standard — 3–6 business days</span><span class="pl">Free over $75</span></label>
+        <label class="pay-opt"><input type="radio" name="ship"><span>Express — 1–2 business days</span><span class="pl">$18.00</span></label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-ghost" data-back>Back</button>
+        <button class="btn btn-dark" data-next>Continue to payment</button>
+      </div>
+    </div>
 
-      <aside>
-        <div class="checkout-card">
-          <h3>Order summary</h3>
-          <div data-checkout-items></div>
-          <div data-checkout-summary style="margin-top:14px"></div>
-        </div>
-        <div class="contact-info-block" style="margin-top:16px">
-          <h3>Merchant</h3>
-          <p>KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
-          RM 1905 NAM WO HONG BLDG, 148 WING LOK ST,<br>
-          SHEUNG WAN, HONG KONG<br>
-          info@kungangdigital.com</p>
-        </div>
-      </aside>
-    </section>
-  </main>
+    <div class="co-step" data-step="3">
+      <div class="co-box">
+        <h3>Payment</h3>
+        <div class="demo-note" style="margin-bottom:18px"><span>⚠</span><div>Demo only — use any details you like. Nothing is charged.</div></div>
 
-  <div data-site-footer></div>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/main.js"></script>
+        <label class="pay-opt on" data-pay="card">
+          <input type="radio" name="pay" checked><span>Credit or debit card</span>
+          <span class="pl"><span class="tag">VISA</span><span class="tag">MC</span><span class="tag">AMEX</span></span>
+        </label>
+        <div id="cardFields" style="padding:18px 0 6px">
+          <div class="form-grid">
+            <div class="field full"><label for="ccNum">Card number</label><input class="input" id="ccNum" inputmode="numeric" placeholder="4242 4242 4242 4242" required></div>
+            <div class="field"><label for="ccExp">Expiry</label><input class="input" id="ccExp" inputmode="numeric" placeholder="MM / YY" required></div>
+            <div class="field"><label for="ccCvc">CVC</label><input class="input" id="ccCvc" inputmode="numeric" placeholder="123" required></div>
+            <div class="field full"><label for="ccName">Name on card</label><input class="input" id="ccName" required autocomplete="cc-name"></div>
+          </div>
+        </div>
+
+        <label class="pay-opt" data-pay="paypal"><input type="radio" name="pay"><span>PayPal</span><span class="pl"><span class="tag">Redirect</span></span></label>
+        <label class="pay-opt" data-pay="apple"><input type="radio" name="pay"><span>Apple Pay</span><span class="pl"><span class="tag">Wallet</span></span></label>
+        <label class="pay-opt" data-pay="google"><input type="radio" name="pay"><span>Google Pay</span><span class="pl"><span class="tag">Wallet</span></span></label>
+
+        <label class="check" style="margin-top:18px"><input type="checkbox" checked> Billing address is the same as shipping</label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-ghost" data-back>Back</button>
+        <button class="btn btn-dark" data-place-order style="flex:1">Place order</button>
+      </div>
+      <p class="muted" style="font-size:11.5px;margin-top:14px">By placing this order you agree to our <a href="shipping.html" style="text-decoration:underline">shipping</a>, <a href="returns.html" style="text-decoration:underline">returns</a> and <a href="privacy.html" style="text-decoration:underline">privacy</a> policies.</p>
+    </div>
+  </div>
+
+  <aside class="summary" id="coSummary"></aside>
+</section>
+
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>

@@ -1,68 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — BRAMBLE &amp; INK</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Bramble &amp; Ink</title>
+<meta name="description" content="Talk to the studio. One inbox, answered by a person.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Contact — Bramble &amp; Ink">
+<meta property="og:description" content="Talk to the studio. One inbox, answered by a person.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contact">
-  <div data-site-header></div>
+<div data-site-header></div>
+<main>
 
-  <main>
-    <section class="container page-head">
-      <p class="kicker">Get in touch</p>
-      <h1 class="page-title">Contact us</h1>
-      <p class="page-sub">Questions about a piece, an order, or a wholesale enquiry — we reply within one business day.</p>
-    </section>
+<section class="pagehead">
+  <div class="container">
+    <span class="kicker">Contact</span>
+    <h1>Talk to the studio.</h1>
+    <p class="muted">One inbox, read by the people who print and pack. No ticket numbers.</p>
+  </div>
+</section>
 
-    <section class="container contact-grid">
-      <div class="contact-form">
-        <form data-contact-form>
-          <div class="field-row">
-            <div class="field"><label>Name</label><input placeholder="Your name" required></div>
-            <div class="field"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
-          </div>
-          <div class="field">
-            <label>Topic</label>
-            <select>
-              <option>Order status</option>
-              <option>Returns &amp; refunds</option>
-              <option>Product question</option>
-              <option>Wholesale / B2B</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field"><label>Message</label><textarea rows="7" placeholder="How can we help?" required></textarea></div>
-          <button class="btn btn-dark" type="submit">Send message</button>
-          <p class="buy-note" style="margin-top:12px">Demo form — nothing is transmitted.</p>
-        </form>
+<section class="container contact-grid">
+  <div>
+    <h2 style="margin-bottom:14px">Send a message</h2>
+    <p class="muted" style="margin-bottom:26px">Order questions, sizing help, trade enquiries or a photograph of the wall you are trying to fill — all welcome.</p>
+    <form id="contactForm" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field full"><label for="c-subject">Subject</label>
+          <select class="select" id="c-subject" name="subject">
+            <option>Order question</option>
+            <option>Sizing &amp; frames</option>
+            <option>Returns or damage</option>
+            <option>Trade / wholesale</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field full"><label for="c-msg">Message</label><textarea class="input" id="c-msg" name="message" required placeholder="Tell us what you need — order number if you have one."></textarea></div>
       </div>
+      <button class="btn btn-dark mt-m" type="submit">Send message</button>
+      <p class="muted" style="font-size:12px;margin-top:12px">This form is a demonstration — nothing is transmitted or stored.</p>
+    </form>
+  </div>
 
-      <div>
-        <div class="contact-info-block">
-          <h3>Merchant</h3>
-          <p>KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
-          RM 1905 NAM WO HONG BLDG, 148 WING LOK ST,<br>
-          SHEUNG WAN, HONG KONG</p>
-          <p style="margin-top:10px">Email: info@kungangdigital.com</p>
-        </div>
-        <div class="contact-info-block">
-          <h3>Customer support</h3>
-          <p>Monday – Friday, 9:00 – 18:00 (HKT)<br>
-          Average reply time: 6 hours</p>
-        </div>
-        <div class="contact-info-block">
-          <h3>Wholesale</h3>
-          <p>Stocking BRAMBLE &amp; INK in your shop? Write to <b>info@kungangdigital.com</b> with “Wholesale” in the subject and we will send the line sheet and terms.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="info-block">
+    <div class="info-item">
+      <h4>Email</h4>
+      <p><a href="mailto:info@kungangdigital.com">info@kungangdigital.com</a></p>
+    </div>
+    <div class="info-item">
+      <h4>Studio hours</h4>
+      <p>Monday to Friday, 09:00–17:00 HKT<br><span class="muted">Replies within one business day</span></p>
+    </div>
+    <div class="info-item">
+      <h4>Returns address</h4>
+      <p>Returns are authorised by email first so we can issue the correct label and reference. Do not ship to the registered address without a reference — parcels without one cannot be matched to an order.</p>
+    </div>
+    <div class="info-item">
+      <h4>Trade &amp; wholesale</h4>
+      <p>Minimum order 12 pieces. Email with your store name, location and the collections you are interested in.</p>
+    </div>
+    
+<div class="merchant">
+  <b>Merchant of record</b>
+  KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
+  RM 1905 NAM WO HONG BLDG, 148 WING LOK ST, SHEUNG WAN, HONG KONG<br>
+  <a href="mailto:info@kungangdigital.com">info@kungangdigital.com</a>
+</div>
+  </div>
+</section>
 
-  <div data-site-footer></div>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/main.js"></script>
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>

@@ -1,29 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wishlist — BRAMBLE &amp; INK</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist — Bramble &amp; Ink</title>
+<meta name="description" content="Pieces you have saved for later.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bramble &amp; Ink">
+<meta property="og:title" content="Wishlist — Bramble &amp; Ink">
+<meta property="og:description" content="Pieces you have saved for later.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="wishlist">
-  <div data-site-header></div>
+<div data-site-header></div>
+<main>
 
-  <main>
-    <section class="container page-head">
-      <p class="kicker">Saved for later</p>
-      <h1 class="page-title">Wishlist</h1>
-      <p class="page-sub">Pieces you tapped the heart on. Saved in this browser — on a live store this list would follow your account across devices.</p>
-    </section>
+<section class="pagehead">
+  <div class="container">
+    <span class="kicker">Saved for later</span>
+    <h1>Your wishlist</h1>
+    <p class="muted"><span id="wishCount">0</span> pieces saved. Wishlists are stored in this browser — no account needed.</p>
+  </div>
+</section>
 
-    <section class="container" style="padding-bottom:40px">
-      <div class="grid" data-slot="wishlist"></div>
-    </section>
-  </main>
+<section class="container section-sm">
+  <div id="wishBar" class="hide" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px">
+    <p class="muted" style="font-size:13.5px">Add everything at once, or pick pieces one by one.</p>
+    <button class="btn btn-dark" data-wish-all>Add all to basket</button>
+  </div>
 
-  <div data-site-footer></div>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/main.js"></script>
+  <div id="wishEmpty" class="empty">
+    <p class="kicker">Nothing saved yet</p>
+    <h3 style="margin:12px 0 10px">Your wishlist is empty</h3>
+    <p class="muted">Tap the heart on any piece to keep it here while you decide.</p>
+    <a class="btn btn-dark mt-m" href="shop.html">Browse the collection</a>
+  </div>
+
+  <div class="pgrid" id="wishGrid"></div>
+</section>
+
+</main>
+<div data-site-footer></div>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>
