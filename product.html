@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — BRAMBLE &amp; INK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+  <div data-site-header></div>
+
+  <main>
+    <p class="breadcrumbs container"><a href="index.html">Home</a> / <a href="collection.html">Shop</a> / <span data-crumb></span></p>
+
+    <section class="container product" data-product>
+      <div class="product-gallery">
+        <div style="position:relative">
+          <div data-product-badge style="position:absolute;top:12px;left:12px;z-index:2"></div>
+          <img data-product-img src="" alt="Product">
+        </div>
+        <div class="gallery-thumbs" data-gallery></div>
+      </div>
+
+      <div class="product-info">
+        <p class="kicker" data-product-cat></p>
+        <h1 class="product-name" data-product-name></h1>
+        <div class="product-rating" data-product-rating></div>
+        <p class="product-price" data-product-price></p>
+        <p class="product-desc" data-product-desc></p>
+
+        <div class="variant-block">
+          <p class="variant-label">Colourway</p>
+          <div class="variants" data-colors></div>
+        </div>
+
+        <div class="variant-block">
+          <p class="variant-label">Size / Option</p>
+          <div class="variants" data-sizes></div>
+        </div>
+
+        <div class="buy-row">
+          <div class="qty">
+            <button data-qty-minus>−</button>
+            <span data-qty>1</span>
+            <button data-qty-plus>+</button>
+          </div>
+          <button class="wish-btn" data-product-wish style="position:static;width:52px;height:52px">♡</button>
+          <button class="btn btn-dark btn-buy" data-add-to-cart>Add to bag</button>
+        </div>
+
+        <p class="buy-note">Free shipping over $75 · 30-day returns · Demo store — checkout is disabled.</p>
+
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+            Made to order
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+            30-day returns
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            Secure checkout
+          </span>
+        </div>
+
+        <div class="accordions">
+          <details open>
+            <summary>Details</summary>
+            <p data-product-details></p>
+          </details>
+          <details>
+            <summary>Shipping &amp; returns</summary>
+            <p>Pieces are made to order and leave the studio within 2–4 business days. Free US shipping over $75. Returns accepted within 30 days of delivery — see our <a href="shipping-policy.html" style="color:var(--accent)">shipping policy</a> and <a href="refund-policy.html" style="color:var(--accent)">refund policy</a>.</p>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Canvas and paper: dust with a soft dry cloth, keep out of direct sun. Linen and cotton: machine wash cold, line dry. Stoneware: dishwasher safe, avoid thermal shock.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reviews-section">
+      <div class="section-head row">
+        <div>
+          <p class="kicker">Real feedback</p>
+          <h2>Reviews</h2>
+        </div>
+      </div>
+      <div class="review-summary">
+        <div class="big-score" data-avg-score></div>
+        <div>
+          <div class="stars" style="font-size:16px">★★★★★</div>
+          <div class="review-count">Verified buyers</div>
+        </div>
+      </div>
+      <div data-reviews></div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head row">
+        <div>
+          <p class="kicker">Complete the look</p>
+          <h2>You may also like</h2>
+        </div>
+      </div>
+      <div class="grid" data-slot="related"></div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
