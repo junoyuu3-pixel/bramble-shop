@@ -710,6 +710,16 @@ textarea.input { resize: vertical; min-height: 120px; }
 }
 .credit { font-size: 11px; color: #6E665A; }
 
+.foot-legal {
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 11.5px; line-height: 1.75; color: #8A8173;
+}
+.foot-legal b {
+  display: block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: #6E665A; margin-bottom: 6px; font-weight: 600;
+}
+.foot-legal a { color: #CFC6B6; border-bottom: 1px solid rgba(255,255,255,.22); }
+
 .news { background: var(--paper-2); border-block: 1px solid var(--line); }
 .news .inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-block: clamp(40px, 6vw, 66px); }
 .news h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }

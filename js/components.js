@@ -120,6 +120,13 @@
         <div class="footer-brand">
           <div class="brand">Bramble <i>&amp;</i> Ink</div>
           <p>Small-batch art prints, ceramics and textiles. Painted in the studio, printed to order, and made to be lived with.</p>
+          <div class="foot-legal">
+            <b>Merchant of record</b>
+            KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
+            RM 1905 NAM WO HONG BLDG, 148 WING LOK ST,<br>
+            SHEUNG WAN, HONG KONG<br>
+            <a href="mailto:info@kungangdigital.com">info@kungangdigital.com</a>
+          </div>
         </div>
         <div class="foot-col">
           <h6>Shop</h6>
