@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — BRAMBLE &amp; INK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+  <div data-site-header></div>
+
+  <main>
+    <p class="breadcrumbs container"><a href="index.html">Home</a> / <a href="collection.html">Shop</a> / Checkout</p>
+
+    <section class="container checkout-grid">
+      <div data-checkout-form>
+        <div class="checkout-card">
+          <h3>Contact</h3>
+          <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        </div>
+
+        <div class="checkout-card" style="margin-top:16px">
+          <h3>Shipping address</h3>
+          <div class="field"><label>Full name</label><input placeholder="Jane Doe"></div>
+          <div class="field"><label>Address</label><input placeholder="123 Main Street, Apt 4"></div>
+          <div class="field-row">
+            <div class="field"><label>City</label><input placeholder="San Francisco"></div>
+            <div class="field"><label>ZIP / Postal code</label><input placeholder="94103"></div>
+          </div>
+          <div class="field">
+            <label>Country</label>
+            <select><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option></select>
+          </div>
+        </div>
+
+        <div class="checkout-card" style="margin-top:16px">
+          <h3>Payment</h3>
+          <div class="pay-methods">
+            <div class="pm active">Card</div>
+            <div class="pm">PayPal</div>
+            <div class="pm">Apple Pay</div>
+          </div>
+          <div class="field"><label>Card number</label><input placeholder="4242 4242 4242 4242"></div>
+          <div class="field-row">
+            <div class="field"><label>Expiry</label><input placeholder="12 / 28"></div>
+            <div class="field"><label>CVC</label><input placeholder="123"></div>
+          </div>
+          <button class="btn-checkout" data-place-order style="margin-top:8px">Place order (demo)</button>
+          <div class="demo-note">Demo checkout — no payment will be processed and no order will be created. A live store would connect this flow to Shopify Payments / Stripe.</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="checkout-card">
+          <h3>Order summary</h3>
+          <div data-checkout-items></div>
+          <div data-checkout-summary style="margin-top:14px"></div>
+        </div>
+        <div class="contact-info-block" style="margin-top:16px">
+          <h3>Merchant</h3>
+          <p>KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
+          RM 1905 NAM WO HONG BLDG, 148 WING LOK ST,<br>
+          SHEUNG WAN, HONG KONG<br>
+          info@kungangdigital.com</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
