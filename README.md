@@ -1,4 +1,4 @@
-# Bramble & Ink — 静态购物站
+﻿# Bramble & Ink — 静态购物站
 
 一个可以直接上线的静态电商站：**269 个商品 / 7 个分类 / 3519 个规格组合 / 14 个页面**，纯 HTML + CSS + 原生 JS，无构建步骤、无依赖、无后端。
 
@@ -137,7 +137,32 @@ git add -A; git commit -m "update"; git push
 
 ---
 
-## 六、素材版权（务必先看）
+## 六、接入真实支付（Stripe）
+
+默认是**演示模式**：结账流程完整，但不扣款。要收真钱，用配套的 `../stripe-backend/`（Cloudflare Worker）。
+
+**为什么不能直接改前端**：Stripe 的 `sk_` 密钥必须保密。写进前端 JS，任何人 F12 就能抄走，用你的账户退款、下单。所以真实收款要走「前端只传商品 id → Worker 重算金额 → Stripe 托管支付页」。
+
+切换只需要改一个文件 `data/config.json`：
+
+```json
+{
+  "checkout": {
+    "mode": "live",
+    "endpoint": "https://bramble-stripe.你的子域名.workers.dev"
+  }
+}
+```
+
+`mode` 是 `"demo"` 时走本地模拟，`"live"` 时跳 Stripe。`endpoint` 为空会自动退回 demo，不会白屏。
+
+完整开户/部署/测试卡/上线检查清单见 **[../stripe-backend/README.md](../stripe-backend/README.md)**。
+
+> 顺序提醒：**先换授权图，再开 live 支付**。带版权争议的商品真收了钱，投诉会直接冻结 Stripe 余额。
+
+---
+
+## 七、素材版权（务必先看）
 
 站内商品图与商品名来自 **janetsartstudio 资料包**，版权归 **JRStudio** 所有。
 
@@ -147,7 +172,7 @@ git add -A; git commit -m "update"; git push
 
 ---
 
-## 七、迁移到真 Shopify
+## 八、迁移到真 Shopify
 
 1. 客户注册 Shopify，选 **Dawn** 主题。
 2. 按本站在 `css/style.css` 的 `:root` 还原配色与字体（`--paper` `--ink` `--accent` `--serif`）。
@@ -158,7 +183,7 @@ git add -A; git commit -m "update"; git push
 
 ---
 
-## 八、商家信息（全站统一）
+## 九、商家信息（全站统一）
 
 ```
 KUNGANG DIGITAL TECHNOLOGY CO., LIMITED

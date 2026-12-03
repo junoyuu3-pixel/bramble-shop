@@ -20,8 +20,18 @@ window.BI = (function () {
     wish: [],
     promo: null,
     user: null,
-    recent: []
+    recent: [],
+    // checkout.mode: 'demo' → simulated order, 'live' → real Stripe Checkout
+    config: { checkout: { mode: 'demo', endpoint: '' } }
   };
+
+  function normalizeConfig(raw) {
+    const c = (raw && raw.checkout) || {};
+    const mode = c.mode === 'live' ? 'live' : 'demo';
+    const endpoint = typeof c.endpoint === 'string' ? c.endpoint.trim().replace(/\/+$/, '') : '';
+    // 'live' without an endpoint would just error at the counter — fall back.
+    return { checkout: { mode: mode === 'live' && endpoint ? 'live' : 'demo', endpoint: endpoint } };
+  }
 
   /* ---------- storage ---------- */
   function read(k, fallback) {
@@ -58,16 +68,20 @@ window.BI = (function () {
 
   /* ---------- data ---------- */
   function load() {
-    return fetch('data/products.json', { cache: 'force-cache' })
-      .then(r => r.json())
-      .then(data => {
-        state.meta = data.meta;
-        state.products = data.products;
-        state.byId = {};
-        data.products.forEach(p => { state.byId[p.id] = p; });
-        hydrate();
-        return state;
-      });
+    return Promise.all([
+      fetch('data/products.json', { cache: 'force-cache' }).then(r => r.json()),
+      fetch('data/config.json', { cache: 'no-store' })
+        .then(r => r.json())
+        .catch(() => ({})) // a missing config must never break the store
+    ]).then(([data, cfg]) => {
+      state.meta = data.meta;
+      state.products = data.products;
+      state.config = normalizeConfig(cfg);
+      state.byId = {};
+      data.products.forEach(p => { state.byId[p.id] = p; });
+      hydrate();
+      return state;
+    });
   }
 
   function hydrate() {
@@ -212,6 +226,8 @@ window.BI = (function () {
 
   return {
     state, load, get, money, esc, stars, slugify,
+    isLive: () => state.config.checkout.mode === 'live',
+    endpoint: () => state.config.checkout.endpoint,
     variantOf, unitPrice,
     addToCart, setQty, removeLine, clearCart, cartCount, cartLines,
     cartSubtotal, promoDiscount, shippingCost, cartTotal,

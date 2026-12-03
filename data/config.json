@@ -1,0 +1,6 @@
+{
+  "checkout": {
+    "mode": "demo",
+    "endpoint": ""
+  }
+}

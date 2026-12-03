@@ -617,9 +617,100 @@
   /* ================================================================= CHECKOUT */
   const CO = { step: 1, pay: 'card' };
 
+  /* Landed back from Stripe: confirm, then clear the basket. */
+  function checkoutAftercare(root, qp) {
+    if (qp.get('cancelled') === '1') {
+      root.innerHTML = `
+        <div class="done-wrap">
+          <p class="kicker">Checkout cancelled</p>
+          <h1>No payment was taken.</h1>
+          <p class="muted" style="max-width:48ch;margin:14px auto 26px">Your basket is exactly where you left it.</p>
+          <a class="btn btn-dark" href="checkout.html">Return to checkout</a>
+        </div>`;
+      return;
+    }
+
+    const sid = qp.get('session_id') || '';
+    const live = BI.isLive();
+
+    function show(info) {
+      BI.clearCart();
+      BI_UI.renderCart();
+      BI_UI.syncBadges();
+
+      const rows = [];
+      if (info.reference) rows.push(['Reference', E(info.reference)]);
+      if (info.amount != null) {
+        const cur = info.currency && info.currency !== 'USD' ? info.currency + ' ' : '';
+        rows.push(['Paid', cur + M(info.amount)]);
+      }
+      if (info.email) rows.push(['Receipt sent to', E(info.email)]);
+      rows.push(['Delivery', '3–6 business days']);
+
+      root.innerHTML = `
+        <div class="done-wrap">
+          <div class="tick">${BI_ICON.check}</div>
+          <p class="kicker">Order confirmed</p>
+          <h1>Thank you — it is in the studio queue.</h1>
+          <p class="muted" style="max-width:52ch;margin:0 auto">A receipt is on its way to your email. Most pieces are printed and framed within 3–5 business days.</p>
+          <div class="order-box">
+            <div class="oh"><span>Order summary</span><span>${E(info.status || 'Paid')}</span></div>
+            <div class="ob"><div class="totals">
+              ${rows.map(r => `<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+            </div></div>
+          </div>
+          <a class="btn btn-dark" href="shop.html" style="margin-top:26px">Continue shopping</a>
+          <p class="muted" style="font-size:12px;margin-top:16px">Paid securely by Stripe. Card details never touch this site.</p>
+        </div>`;
+    }
+
+    function unpaid() {
+      root.innerHTML = `
+        <div class="done-wrap">
+          <p class="kicker">Payment not completed</p>
+          <h1>That payment did not go through.</h1>
+          <p class="muted" style="max-width:48ch;margin:14px auto 26px">Nothing has been charged and your basket is untouched. You can try again.</p>
+          <a class="btn btn-dark" href="checkout.html">Back to checkout</a>
+        </div>`;
+    }
+
+    if (!live || !sid) { show({}); return; }
+
+    root.innerHTML = '<div class="done-wrap"><p class="kicker">Payment received</p><h1>Confirming your order…</h1></div>';
+
+    fetch(BI.endpoint() + '/verify-session?session_id=' + encodeURIComponent(sid))
+      .then(r => r.json())
+      .then(j => { if (j && j.paid) show(j); else unpaid(); })
+      .catch(() => show({}));
+  }
+
   function checkoutInit() {
     const root = qs('#checkout');
     if (!root) return;
+
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('paid') === '1' || qp.get('cancelled') === '1') {
+      checkoutAftercare(root, qp);
+      return;
+    }
+
+    /* Live mode: the card UI belongs to Stripe, not to us. */
+    if (BI.isLive()) {
+      const modeNote = qs('#coModeNote');
+      if (modeNote) modeNote.textContent = 'Secure checkout · powered by Stripe';
+      const demoNote = qs('#coDemoNote');
+      if (demoNote) {
+        demoNote.innerHTML = '<span>&#128274;</span><div><b>Payments are handled by Stripe.</b> You will be redirected to Stripe to pay, then brought straight back here. Card details never touch this site.</div>';
+      }
+      const step3 = qs('.co-step[data-step="3"]');
+      if (step3) {
+        const note = step3.querySelector('.demo-note');
+        if (note) {
+          note.innerHTML = '<span>&#128274;</span><div><b>Secure payment by Stripe.</b> Visa, Mastercard, Amex, Apple Pay and Google Pay — availability depends on your region.</div>';
+        }
+        Array.prototype.forEach.call(step3.querySelectorAll('.pay-opt, #cardFields, .check'), function (el) { el.remove(); });
+      }
+    }
 
     function renderSummary() {
       const lines = BI.cartLines();
@@ -655,6 +746,11 @@
         </div>
         ${BI.state.promo ? `<p class="muted" style="font-size:12px">Code ${E(BI.state.promo.code)} applied.</p>`
           : `<div class="promo"><input class="input" placeholder="Discount code (try INK10)" data-co-promo><button class="btn btn-ghost" data-co-promo-apply>Apply</button></div>`}`;
+
+      if (BI.isLive()) {
+        const payBtn = qs('[data-place-order]');
+        if (payBtn) payBtn.textContent = 'Pay ' + M(BI.cartTotal());
+      }
     }
 
     function goStep(n) {
@@ -699,6 +795,36 @@
       }
       if (ev.target.closest('[data-place-order]')) {
         const btn = ev.target.closest('[data-place-order]');
+
+        /* ---- live: hand off to Stripe Checkout ------------------------- */
+        if (BI.isLive()) {
+          if (!BI.state.cart.length) { BI_UI.toast('Your basket is empty.', 'err'); return; }
+          btn.disabled = true;
+          btn.textContent = 'Opening secure checkout…';
+          const emailEl = qs('#co-email');
+          fetch(BI.endpoint() + '/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              items: BI.state.cart.map(l => ({ id: l.id, size: l.size, color: l.color, qty: l.qty })),
+              promo: BI.state.promo ? BI.state.promo.code : '',
+              email: emailEl ? emailEl.value.trim() : ''
+            })
+          })
+            .then(r => r.json().then(j => ({ ok: r.ok, j: j })))
+            .then(res => {
+              if (!res.ok || !res.j.url) throw new Error((res.j && res.j.error) || 'Could not start checkout.');
+              window.location.href = res.j.url;
+            })
+            .catch(err => {
+              BI_UI.toast(err.message || 'Payment could not start.', 'err');
+              btn.disabled = false;
+              btn.textContent = 'Place order';
+            });
+          return;
+        }
+
+        /* ---- demo: simulated order, no money moves --------------------- */
         btn.disabled = true;
         btn.textContent = 'Processing…';
         const total = BI.cartTotal();
