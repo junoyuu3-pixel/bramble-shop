@@ -638,6 +638,7 @@
       BI_UI.renderCart();
       BI_UI.syncBadges();
 
+      const status = info.status === 'paid' ? 'Paid' : (info.status ? String(info.status) : 'Confirmed');
       const rows = [];
       if (info.reference) rows.push(['Reference', E(info.reference)]);
       if (info.amount != null) {
@@ -654,7 +655,7 @@
           <h1>Thank you — it is in the studio queue.</h1>
           <p class="muted" style="max-width:52ch;margin:0 auto">A receipt is on its way to your email. Most pieces are printed and framed within 3–5 business days.</p>
           <div class="order-box">
-            <div class="oh"><span>Order summary</span><span>${E(info.status || 'Paid')}</span></div>
+            <div class="oh"><span>Order summary</span><span>${E(status)}</span></div>
             <div class="ob"><div class="totals">
               ${rows.map(r => `<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
             </div></div>
@@ -674,7 +675,17 @@
         </div>`;
     }
 
-    if (!live || !sid) { show({}); return; }
+    if (!live) {
+      root.innerHTML = `
+        <div class="done-wrap">
+          <p class="kicker">Demo mode</p>
+          <h1>No payment was taken.</h1>
+          <p class="muted" style="max-width:50ch;margin:14px auto 26px">This storefront is running in demonstration mode. Connect Stripe to accept real orders.</p>
+          <a class="btn btn-dark" href="checkout.html">Back to checkout</a>
+        </div>`;
+      return;
+    }
+    if (!sid) { show({}); return; }
 
     root.innerHTML = '<div class="done-wrap"><p class="kicker">Payment received</p><h1>Confirming your order…</h1></div>';
 
