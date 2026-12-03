@@ -51,7 +51,7 @@ python -m http.server 4176 --bind 127.0.0.1
 
 ## 三、部署到 GitHub Pages
 
-仓库：`junoyuu3-pixel/bramble-shop`，站点地址 `https://junoyuu3-pixel.github.io/bramble-shop/`
+正式地址：**https://mostcom.click/**（www 同样可用）`n仓库：`junoyuu3-pixel/bramble-shop`，`https://junoyuu3-pixel.github.io/bramble-shop/` 会 301 跳转到正式域名
 
 ```powershell
 $env:GH_CONFIG_DIR = "C:\Users\juno\Documents\deepseek-harness\default-workspace\tools\gh-config"
