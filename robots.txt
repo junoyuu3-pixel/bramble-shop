@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mostcom.click/sitemap.xml
+Sitemap: https://junoyuu3-pixel.github.io/bramble-shop/sitemap.xml
