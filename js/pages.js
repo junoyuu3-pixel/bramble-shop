@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BRAMBLE & INK — page renderers
    ========================================================================== */
 (function () {
@@ -631,7 +631,7 @@
     }
 
     const sid = qp.get('session_id') || '';
-    const live = BI.isLive();
+    const live = BI.isStripe();
 
     function show(info) {
       BI.clearCart();
@@ -706,7 +706,7 @@
     }
 
     /* Live mode: the card UI belongs to Stripe, not to us. */
-    if (BI.isLive()) {
+    if (BI.isStripe()) {
       const modeNote = qs('#coModeNote');
       if (modeNote) modeNote.textContent = 'Secure checkout · powered by Stripe';
       const demoNote = qs('#coDemoNote');
@@ -758,7 +758,7 @@
         ${BI.state.promo ? `<p class="muted" style="font-size:12px">Code ${E(BI.state.promo.code)} applied.</p>`
           : `<div class="promo"><input class="input" placeholder="Discount code (try INK10)" data-co-promo><button class="btn btn-ghost" data-co-promo-apply>Apply</button></div>`}`;
 
-      if (BI.isLive()) {
+      if (BI.isStripe()) {
         const payBtn = qs('[data-place-order]');
         if (payBtn) payBtn.textContent = 'Pay ' + M(BI.cartTotal());
       }
@@ -808,7 +808,7 @@
         const btn = ev.target.closest('[data-place-order]');
 
         /* ---- live: hand off to Stripe Checkout ------------------------- */
-        if (BI.isLive()) {
+        if (BI.isStripe()) {
           if (!BI.state.cart.length) { BI_UI.toast('Your basket is empty.', 'err'); return; }
           btn.disabled = true;
           btn.textContent = 'Opening secure checkout…';

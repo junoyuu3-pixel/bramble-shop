@@ -148,13 +148,13 @@ git add -A; git commit -m "update"; git push
 ```json
 {
   "checkout": {
-    "mode": "live",
+    "mode": "stripe",
     "endpoint": "https://bramble-stripe.你的子域名.workers.dev"
   }
 }
 ```
 
-`mode` 是 `"demo"` 时走本地模拟，`"live"` 时跳 Stripe。`endpoint` 为空会自动退回 demo，不会白屏。
+`mode` 是 `"demo"` 时走本地模拟，`"stripe"` 时跳 Stripe（用 `sk_test_` 就是测试模式，不扣钱）。`endpoint` 为空会自动退回 demo，不会白屏。
 
 完整开户/部署/测试卡/上线检查清单见 **[../stripe-backend/README.md](../stripe-backend/README.md)**。
 

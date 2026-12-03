@@ -21,16 +21,18 @@ window.BI = (function () {
     promo: null,
     user: null,
     recent: [],
-    // checkout.mode: 'demo' → simulated order, 'live' → real Stripe Checkout
+    // checkout.mode: 'demo' → simulated order, 'stripe' → real Stripe Checkout.
+    // "stripe" only means "use the real Stripe flow" — whether money actually
+    // moves depends on which key the Worker holds (sk_test_ vs sk_live_).
     config: { checkout: { mode: 'demo', endpoint: '' } }
   };
 
   function normalizeConfig(raw) {
     const c = (raw && raw.checkout) || {};
-    const mode = c.mode === 'live' ? 'live' : 'demo';
+    const wantsStripe = c.mode === 'stripe' || c.mode === 'live'; // 'live' kept as an alias
     const endpoint = typeof c.endpoint === 'string' ? c.endpoint.trim().replace(/\/+$/, '') : '';
-    // 'live' without an endpoint would just error at the counter — fall back.
-    return { checkout: { mode: mode === 'live' && endpoint ? 'live' : 'demo', endpoint: endpoint } };
+    // 'stripe' without an endpoint would just error at the counter — fall back.
+    return { checkout: { mode: wantsStripe && endpoint ? 'stripe' : 'demo', endpoint: endpoint } };
   }
 
   /* ---------- storage ---------- */
@@ -226,7 +228,7 @@ window.BI = (function () {
 
   return {
     state, load, get, money, esc, stars, slugify,
-    isLive: () => state.config.checkout.mode === 'live',
+    isStripe: () => state.config.checkout.mode === 'stripe',
     endpoint: () => state.config.checkout.endpoint,
     variantOf, unitPrice,
     addToCart, setQty, removeLine, clearCart, cartCount, cartLines,
