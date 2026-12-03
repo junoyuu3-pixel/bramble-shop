@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BRAMBLE & INK — shell components (header, footer, cart, search, cards)
    ========================================================================== */
 (function () {
@@ -107,7 +107,7 @@
       <a href="wishlist.html">Wishlist</a>
       <div style="margin-top:auto;padding-top:26px;display:grid;gap:10px">
         <a class="btn btn-dark btn-block" href="shop.html">Shop the collection</a>
-        <p class="muted" style="font-size:12px">info@kungangdigital.com</p>
+        <p class="muted" style="font-size:12px">yjy1688@mostcom.click</p>
       </div>
     </div>`;
   }
@@ -125,7 +125,7 @@
             KUNGANG DIGITAL TECHNOLOGY CO., LIMITED<br>
             RM 1905 NAM WO HONG BLDG, 148 WING LOK ST,<br>
             SHEUNG WAN, HONG KONG<br>
-            <a href="mailto:info@kungangdigital.com">info@kungangdigital.com</a>
+            <a href="mailto:yjy1688@mostcom.click">yjy1688@mostcom.click</a>
           </div>
         </div>
         <div class="foot-col">

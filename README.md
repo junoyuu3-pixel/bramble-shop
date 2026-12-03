@@ -188,7 +188,7 @@ git add -A; git commit -m "update"; git push
 ```
 KUNGANG DIGITAL TECHNOLOGY CO., LIMITED
 RM 1905 NAM WO HONG BLDG, 148 WING LOK ST, SHEUNG WAN, HONG KONG
-info@kungangdigital.com
+yjy1688@mostcom.click
 ```
 
 出现在：页脚、联系页、关于页、物流 / 退换 / 隐私三个政策页、FAQ 侧栏。
